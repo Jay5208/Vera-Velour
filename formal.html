@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category | Vera & Velour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0B; --bg-elevated: #141414; --fg: #F5F5F5; --fg-muted: #A0A0A0;
+      --accent: #C5A47E; --accent-hover: #D4B68A; --muted: #2B2B2B; --card: #1A1A1A; --border: #333333;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--fg); }
+    .font-display { font-family: 'Playfair Display', serif; }
+    
+    /* Animations & Components (Abbreviated for brevity - same as index.html) */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .product-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .product-card:hover { transform: translateY(-8px); }
+    .product-card .product-image { transition: all 0.5s ease; }
+    .product-card:hover .product-image { transform: scale(1.05); }
+    .product-card .secondary-image { opacity: 0; transition: opacity 0.4s ease; }
+    .product-card:hover .secondary-image { opacity: 1; }
+    .product-card:hover .primary-image { opacity: 0; }
+    .navbar { transition: all 0.4s ease; }
+    .navbar.scrolled { background-color: rgba(11, 11, 11, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    .cart-drawer { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-overlay { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .gold-line { width: 60px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
+    .btn-primary { position: relative; overflow: hidden; transition: all 0.3s ease; }
+    .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(197, 164, 126, 0.25); }
+    ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="font-display text-2xl lg:text-3xl tracking-wider text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Vera & Velour</a>
+      <div class="hidden lg:flex items-center gap-10">
+        <a href="index.html" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Home</a>
+        <a href="category.html?cat=formal" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Formal</a>
+        <a href="category.html?cat=casual" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Casual</a>
+        <a href="category.html?cat=streetwear" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Streetwear</a>
+        <a href="category.html?cat=accessories" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Accessories</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="cartBtn" class="p-2 hover:text-[var(--accent)] transition-colors relative" aria-label="Shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-[var(--accent)] text-[var(--bg)] text-xs rounded-full flex items-center justify-center font-medium">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Overlay & Drawer -->
+  <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/60 z-[70] backdrop-blur-sm"></div>
+  <div id="cartDrawer" class="cart-drawer fixed inset-y-0 right-0 w-full max-w-md bg-[var(--bg)] z-[80] border-l border-[var(--border)]">
+    <div class="h-full flex flex-col">
+      <div class="p-6 border-b border-[var(--border)] flex justify-between items-center">
+        <h2 class="font-display text-xl tracking-wider">Your Bag</h2>
+        <button id="closeCartBtn" class="p-2 hover:text-[var(--accent)] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+      <div class="p-6 border-t border-[var(--border)]">
+        <div class="flex justify-between items-center mb-4"><span class="text-[var(--fg-muted)]">Subtotal</span><span id="cartTotal" class="font-display text-xl">$0.00</span></div>
+        <a href="checkout.html" class="btn-primary block text-center w-full py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="pt-32 pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <!-- Header -->
+      <div class="text-center mb-16 reveal">
+        <div class="gold-line mx-auto mb-6"></div>
+        <h1 id="categoryTitle" class="font-display text-5xl lg:text-6xl mb-4">Collection</h1>
+        <p id="categoryDesc" class="text-[var(--fg-muted)] max-w-xl mx-auto">Discover our curated selection.</p>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <!-- Products inserted via JS -->
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ==========================================
+    // 1. MASTER PRODUCT DATABASE (Duplicate of Index for standalone functionality)
+    // ==========================================
+    const products = [
+      // --- FORMAL WEAR ---
+      { id: 1, name: "Cashmere Overcoat", price: 895, category: "formal", image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80" },
+      { id: 2, name: "Tailored Wool Blazer", price: 545, category: "formal", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" },
+      { id: 3, name: "Silk Tie Collection", price: 125, category: "formal", image: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80" },
+      { id: 4, name: "Oxford Dress Shoes", price: 425, category: "formal", image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80" },
+      
+      // --- CASUAL WEAR ---
+      { id: 5, name: "Premium Cotton Shirt", price: 185, category: "casual", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80" },
+      { id: 6, name: "Slim Fit Chinos", price: 225, category: "casual", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80" },
+      { id: 7, name: "Merino Wool Sweater", price: 295, category: "casual", image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" },
+      { id: 8, name: "Leather Belt", price: 165, category: "casual", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" },
+
+      // --- STREETWEAR ---
+      { id: 9, name: "Urban Tech Hoodie", price: 195, category: "streetwear", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" },
+      { id: 10, name: "Graphic Oversized Tee", price: 85, category: "streetwear", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" },
+      { id: 11, name: "Cargo Joggers", price: 145, category: "streetwear", image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80" },
+      { id: 12, name: "High-Top Sneakers", price: 275, category: "streetwear", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" },
+
+      // --- ACCESSORIES ---
+      { id: 13, name: "Classic Aviator Sunglasses", price: 245, category: "accessories", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80" },
+      { id: 14, name: "Luxury Chronograph Watch", price: 1295, category: "accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" },
+      { id: 15, name: "Italian Leather Wallet", price: 195, category: "accessories", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80" },
+      { id: 16, name: "Minimalist Bracelet", price: 75, category: "accessories", image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80" }
+    ];
+
+    // ==========================================
+    // 2. PAGE CONFIGURATION
+    // ==========================================
+    // Get category from URL (e.g., ?cat=formal) or default to 'formal'
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentCategory = urlParams.get('cat') || 'formal';
+
+    const categoryData = {
+      formal: { title: "Formal Wear", desc: "Elegant pieces for the modern professional." },
+      casual: { title: "Casual Wear", desc: "Refined comfort for everyday style." },
+      streetwear: { title: "Streetwear", desc: "Urban aesthetics meets luxury craftsmanship." },
+      accessories: { title: "Accessories", desc: "The finishing touches that define you." }
+    };
+
+    // Update Page Title
+    document.getElementById('categoryTitle').textContent = categoryData[currentCategory].title;
+    document.getElementById('categoryDesc').textContent = categoryData[currentCategory].desc;
+    document.title = `${categoryData[currentCategory].title} | Vera & Velour`;
+
+    // ==========================================
+    // 3. CART LOGIC (Same as Index)
+    // ==========================================
+    let cart = JSON.parse(localStorage.getItem('veraVelourCart')) || [];
+    
+    function saveCart() {
+      localStorage.setItem('veraVelourCart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) { existing.quantity++; } 
+      else { cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 }); }
+      saveCart();
+      openCart();
+    }
+
+    function removeFromCart(id) { cart = cart.filter(item => item.id !== id); saveCart(); }
+
+    // UI Elements
+    const navbar = document.querySelector('.navbar');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+
+    window.addEventListener('scroll', () => { if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+    
+    function openCart() { cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    function updateCartUI() {
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = count;
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<div class="text-center py-12"><p class="text-[var(--fg-muted)]">Your bag is empty</p></div>`;
+      } else {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="flex gap-4 pb-6 border-b border-[var(--border)]">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover">
+            <div class="flex-1">
+              <h4 class="font-display mb-1">${item.name}</h4>
+              <p class="text-[var(--accent)] text-sm mb-2">$${item.price}</p>
+              <p class="text-[var(--fg-muted)] text-sm">Qty: ${item.quantity}</p>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==========================================
+    // 4. RENDER PRODUCTS
+    // ==========================================
+    const productGrid = document.getElementById('productGrid');
+    const filteredProducts = products.filter(p => p.category === currentCategory);
+
+    productGrid.innerHTML = filteredProducts.map((product, index) => `
+      <article class="product-card reveal reveal-delay-${(index % 4) + 1}" data-id="${product.id}">
+        <div class="relative overflow-hidden bg-[var(--card)] mb-4">
+          <img src="${product.image}" alt="${product.name}" class="product-image primary-image w-full aspect-[3/4] object-cover">
+          <img src="${product.secondaryImage}" alt="${product.name} alternate" class="product-image secondary-image absolute inset-0 w-full aspect-[3/4] object-cover">
+          <button onclick="addToCart(${product.id})" class="add-to-cart absolute bottom-4 left-4 right-4 py-3 bg-[var(--bg)]/90 backdrop-blur-sm text-[var(--fg)] text-sm tracking-widest uppercase opacity-0 translate-y-4 transition-all hover:bg-[var(--accent)] hover:text-[var(--bg)]">
+            Add to Bag
+          </button>
+        </div>
+        <h3 class="font-display text-lg mb-2">${product.name}</h3>
+        <p class="text-[var(--accent)]">$${product.price}</p>
+      </article>
+    `).join('');
+
+    // Hover interactions for cards
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        const btn = card.querySelector('.add-to-cart');
+        if (btn) { btn.style.opacity = '1'; btn.style.transform = 'translateY(0)'; }
+      });
+      card.addEventListener('mouseleave', () => {
+        const btn = card.querySelector('.add-to-cart');
+        if (btn) { btn.style.opacity = '0'; btn.style.transform = 'translateY(1rem)'; }
+      });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Init
+    updateCartUI();
+  </script>
+</body>
+</html>

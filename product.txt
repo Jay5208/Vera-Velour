@@ -1,0 +1,67 @@
+ // Product Data
+    const products = [
+      {
+        id: 1,
+        name: "Cashmere Overcoat",
+        price: 895,
+        category: "formal",
+        image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80"
+      },
+      {
+        id: 2,
+        name: "Tailored Wool Blazer",
+        price: 545,
+        category: "formal",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80",
+      },
+      {
+        id: 3,
+        name: "Premium Cotton Shirt",
+        price: 185,
+        category: "casual",
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80",
+      },
+      {
+        id: 4,
+        name: "Slim Fit Chinos",
+        price: 225,
+        category: "casual",
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80",
+      },
+      {
+        id: 5,
+        name: "Merino Wool Sweater",
+        price: 295,
+        category: "casual",
+        image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80",
+      },
+      {
+        id: 6,
+        name: "Silk Tie Collection",
+        price: 125,
+        category: "formal",
+        image: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80",
+      },
+      {
+        id: 7,
+        name: "Leather Belt",
+        price: 165,
+        category: "casual",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+      },
+      {
+        id: 8,
+        name: "Oxford Dress Shoes",
+        price: 425,
+        category: "formal",
+        image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80",
+        secondaryImage: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80",
+      }
+    ];

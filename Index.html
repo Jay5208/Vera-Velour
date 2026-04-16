@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vera & Velour | Refined Style for Modern Men</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0B;
+      --bg-elevated: #141414;
+      --fg: #F5F5F5;
+      --fg-muted: #A0A0A0;
+      --accent: #C5A47E;
+      --accent-hover: #D4B68A;
+      --muted: #2B2B2B;
+      --card: #1A1A1A;
+      --border: #333333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .animate-scale-in {
+      animation: scaleIn 0.6s ease-out forwards;
+    }
+
+    .animate-slide-in-right {
+      animation: slideInRight 0.6s ease-out forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .animate-fade-in-up,
+      .animate-fade-in,
+      .animate-scale-in,
+      .animate-slide-in-right {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Navbar */
+    .navbar {
+      transition: all 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero parallax */
+    .hero-bg {
+      transform: scale(1.1);
+      transition: transform 0.1s linear;
+    }
+
+    /* Product card */
+    .product-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .product-card a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .product-card .product-image {
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    .product-card .secondary-image {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .product-card:hover .secondary-image {
+      opacity: 1;
+    }
+
+    .product-card:hover .primary-image {
+      opacity: 0;
+    }
+
+    /* Category card */
+    .category-card {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .category-card:hover {
+      transform: scale(1.02);
+    }
+
+    .category-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 11, 0.9) 0%, rgba(11, 11, 11, 0.3) 50%, transparent 100%);
+      transition: all 0.4s ease;
+    }
+
+    .category-card:hover::after {
+      background: linear-gradient(to top, rgba(11, 11, 11, 0.95) 0%, rgba(11, 11, 11, 0.5) 60%, rgba(11, 11, 11, 0.2) 100%);
+    }
+
+    .category-card img {
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .category-card:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Button styles */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(197, 164, 126, 0.3);
+    }
+
+    /* Add to Cart Button */
+    .add-to-cart {
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Cart drawer */
+    .cart-drawer {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Input styles */
+    .input-field {
+      transition: all 0.3s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(197, 164, 126, 0.1);
+    }
+
+    /* Testimonial card */
+    .testimonial-card {
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    /* Gold line accent */
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    /* Focus visible */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12" role="navigation" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="font-display text-2xl lg:text-3xl tracking-wider text-[var(--fg)] hover:text-[var(--accent)] transition-colors">
+        Vera & Velour
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-10">
+        <a href="#" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Home</a>
+        <a href="#products" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Shop</a>
+        <a href="#collections" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Collections</a>
+        <a href="#about" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">About</a>
+        <a href="#contact" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Contact</a>
+      </div>
+
+      <!-- Icons -->
+      <div class="flex items-center gap-4">
+        <button class="p-2 hover:text-[var(--accent)] transition-colors" aria-label="Search" >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+        <button class="p-2 hover:text-[var(--accent)] transition-colors hidden sm:block" aria-label="Account" onclick="document.location='login.html'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+        <button id="cartBtn" class="p-2 hover:text-[var(--accent)] transition-colors relative" aria-label="Shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-[var(--accent)] text-[var(--bg)] text-xs rounded-full flex items-center justify-center font-medium">0</span>
+        </button>
+        <button id="menuBtn" class="p-2 lg:hidden hover:text-[var(--accent)] transition-colors" aria-label="Open menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-y-0 left-0 w-80 max-w-full bg-[var(--bg)] z-[60] border-r border-[var(--border)]">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-12">
+        <span class="font-display text-xl tracking-wider">Menu</span>
+        <button id="closeMenuBtn" class="p-2 hover:text-[var(--accent)] transition-colors" aria-label="Close menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="space-y-6">
+        <a href="#" class="block text-lg tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors py-2 border-b border-[var(--border)]">Home</a>
+        <a href="#products" class="block text-lg tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors py-2 border-b border-[var(--border)]">Shop</a>
+        <a href="#collections" class="block text-lg tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors py-2 border-b border-[var(--border)]">Collections</a>
+        <a href="#about" class="block text-lg tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors py-2 border-b border-[var(--border)]">About</a>
+        <a href="#contact" class="block text-lg tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors py-2 border-b border-[var(--border)]">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Cart Overlay -->
+  <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/60 z-[70] backdrop-blur-sm"></div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="cart-drawer fixed inset-y-0 right-0 w-full max-w-md bg-[var(--bg)] z-[80] border-l border-[var(--border)]">
+    <div class="h-full flex flex-col">
+      <div class="p-6 border-b border-[var(--border)] flex justify-between items-center">
+        <h2 class="font-display text-xl tracking-wider">Your Bag</h2>
+        <button id="closeCartBtn" class="p-2 hover:text-[var(--accent)] transition-colors" aria-label="Close cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-6">
+        <!-- Cart items will be inserted here -->
+      </div>
+      <div class="p-6 border-t border-[var(--border)]">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-[var(--fg-muted)]">Subtotal</span>
+          <span id="cartTotal" class="font-display text-xl">$0.00</span>
+        </div>
+        <button class="btn-primary w-full py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm"  onclick="document.location='checkout.html'">
+          Checkout
+        </button>
+        <p class="text-center text-sm text-[var(--fg-muted)] mt-4">Free shipping on orders over $200</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img 
+        src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1920&q=80" 
+        alt="Elegant men's fashion" 
+        class="hero-bg w-full h-full object-cover"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/70 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-[var(--bg)]/30"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-32 lg:py-0">
+      <div class="max-w-2xl">
+        <div class="gold-line mb-8 animate-fade-in" style="animation-delay: 0.2s;"></div>
+        <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4 animate-fade-in-up" style="animation-delay: 0.4s;">New Collection 2025</p>
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl leading-tight mb-6 animate-fade-in-up" style="animation-delay: 0.6s;">
+          Refined Style<br>for Modern Men
+        </h1>
+        <p class="text-[var(--fg-muted)] text-lg mb-10 max-w-md animate-fade-in-up" style="animation-delay: 0.8s;">
+          Discover timeless pieces crafted with precision. Elevate your wardrobe with sophistication.
+        </p>
+        <div class="flex flex-wrap gap-4 animate-fade-in-up" style="animation-delay: 1s;">
+          <a href="#products" class="btn-primary inline-flex items-center gap-3 px-8 py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm">
+            Shop Collection
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#collections" class="inline-flex items-center gap-3 px-8 py-4 border border-[var(--fg)]/30 text-[var(--fg)] font-medium tracking-widest uppercase text-sm hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all">
+            View Lookbook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-fade-in" style="animation-delay: 1.5s;">
+      <div class="flex flex-col items-center gap-3 text-[var(--fg-muted)]">
+        <span class="text-xs tracking-[0.3em] uppercase">Scroll</span>
+        <div class="w-px h-12 bg-gradient-to-b from-[var(--fg-muted)] to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Categories -->
+  <section id="collections" class="py-24 lg:py-32 bg-[var(--bg)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 reveal">
+        <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4">Explore</p>
+        <h2 class="font-display text-4xl lg:text-5xl mb-4">Shop by Category</h2>
+        <div class="gold-line mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <a href="category.html?cat=formal" class="category-card relative h-[400px] lg:h-[500px] overflow-hidden reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80" alt="Formal Wear" class="w-full h-full object-cover">
+          <div class="absolute inset-0 z-10 flex flex-col justify-end p-6 lg:p-8">
+            <p class="text-[var(--accent)] text-sm tracking-widest uppercase mb-2">12 Items</p>
+            <h3 class="font-display text-2xl lg:text-3xl">Formal Wear</h3>
+          </div>
+        </a>
+
+        <a href="category.html?cat=casual" class="category-card relative h-[400px] lg:h-[500px] overflow-hidden reveal reveal-delay-2">
+          <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?w=800&q=80" alt="Casual Wear" class="w-full h-full object-cover">
+          <div class="absolute inset-0 z-10 flex flex-col justify-end p-6 lg:p-8">
+            <p class="text-[var(--accent)] text-sm tracking-widest uppercase mb-2">18 Items</p>
+            <h3 class="font-display text-2xl lg:text-3xl">Casual Wear</h3>
+          </div>
+        </a>
+
+        <a href="category.html?cat=streetwear" class="category-card relative h-[400px] lg:h-[500px] overflow-hidden reveal reveal-delay-3">
+          <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800&q=80" alt="Streetwear" class="w-full h-full object-cover">
+          <div class="absolute inset-0 z-10 flex flex-col justify-end p-6 lg:p-8">
+            <p class="text-[var(--accent)] text-sm tracking-widest uppercase mb-2">24 Items</p>
+            <h3 class="font-display text-2xl lg:text-3xl">Streetwear</h3>
+          </div>
+        </a>
+
+        <a href="category.html?cat=accessories" class="category-card relative h-[400px] lg:h-[500px] overflow-hidden reveal reveal-delay-4">
+          <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=800&q=80" alt="Accessories" class="w-full h-full object-cover">
+          <div class="absolute inset-0 z-10 flex flex-col justify-end p-6 lg:p-8">
+            <p class="text-[var(--accent)] text-sm tracking-widest uppercase mb-2">32 Items</p>
+            <h3 class="font-display text-2xl lg:text-3xl">Accessories</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="py-24 lg:py-32 bg-[var(--bg-elevated)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16 gap-6">
+        <div class="reveal">
+          <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4">Curated Selection</p>
+          <h2 class="font-display text-4xl lg:text-5xl">New Arrivals</h2>
+        </div>
+        <div class="flex gap-4 reveal">
+          <button class="filter-btn active px-6 py-2 text-sm tracking-widest uppercase border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all" data-filter="all">All</button>
+          <button class="filter-btn px-6 py-2 text-sm tracking-widest uppercase border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all" data-filter="formal">Formal</button>
+          <button class="filter-btn px-6 py-2 text-sm tracking-widest uppercase border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all" data-filter="casual">Casual</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <!-- Products will be inserted here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Banner -->
+  <section class="relative py-32 lg:py-40 overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=1920&q=80" alt="Luxury craftsmanship" class="w-full h-full object-cover opacity-40">
+      <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/80 to-[var(--bg)]"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="max-w-3xl">
+        <div class="gold-line mb-8 reveal"></div>
+        <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4 reveal reveal-delay-1">Our Philosophy</p>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6 reveal reveal-delay-2">
+          Crafted for Elegance,<br>Designed for You
+        </h2>
+        <p class="text-[var(--fg-muted)] text-lg max-w-xl mb-10 reveal reveal-delay-3">
+          Every piece tells a story of meticulous craftsmanship and timeless design. We believe in creating garments that transcend seasons and trends.
+        </p>
+        <a href="#about" class="inline-flex items-center gap-3 text-[var(--accent)] tracking-widest uppercase text-sm hover:gap-5 transition-all reveal reveal-delay-4">
+          Discover Our Story
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="about" class="py-24 lg:py-32 bg-[var(--bg)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-20 reveal">
+        <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4">The Vera & Velour Difference</p>
+        <h2 class="font-display text-4xl lg:text-5xl mb-4">Why Choose Us</h2>
+        <div class="gold-line mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div class="text-center reveal reveal-delay-1">
+          <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-[var(--border)] rounded-full hover:border-[var(--accent)] transition-colors group">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--accent)] group-hover:scale-110 transition-transform">
+              <path d="M5 8V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
+              <path d="M19 12v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 19v-7"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3">Premium Fabric</h3>
+          <p class="text-[var(--fg-muted)] text-sm leading-relaxed">Only the finest materials sourced from renowned mills worldwide.</p>
+        </div>
+
+        <div class="text-center reveal reveal-delay-2">
+          <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-[var(--border)] rounded-full hover:border-[var(--accent)] transition-colors group">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--accent)] group-hover:scale-110 transition-transform">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3">Modern Fit</h3>
+          <p class="text-[var(--fg-muted)] text-sm leading-relaxed">Contemporary cuts designed for the modern gentleman.</p>
+        </div>
+
+        <div class="text-center reveal reveal-delay-3">
+          <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-[var(--border)] rounded-full hover:border-[var(--accent)] transition-colors group">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--accent)] group-hover:scale-110 transition-transform">
+              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+              <path d="M13 2v7h7"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3">Fast Delivery</h3>
+          <p class="text-[var(--fg-muted)] text-sm leading-relaxed">Express worldwide shipping with real-time tracking.</p>
+        </div>
+
+        <div class="text-center reveal reveal-delay-4">
+          <div class="w-20 h-20 mx-auto mb-6 flex items-center justify-center border border-[var(--border)] rounded-full hover:border-[var(--accent)] transition-colors group">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--accent)] group-hover:scale-110 transition-transform">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl mb-3">Easy Returns</h3>
+          <p class="text-[var(--fg-muted)] text-sm leading-relaxed">30-day hassle-free returns with full refund guarantee.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 lg:py-32 bg-[var(--bg-elevated)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-16 reveal">
+        <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4">Testimonials</p>
+        <h2 class="font-display text-4xl lg:text-5xl mb-4">What Our Clients Say</h2>
+        <div class="gold-line mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="testimonial-card bg-[var(--card)] border border-[var(--border)] p-8 reveal reveal-delay-1">
+          <div class="flex gap-1 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-[var(--fg-muted)] leading-relaxed mb-6 italic">"The quality is exceptional. Every piece I've purchased feels like it was made specifically for me. The attention to detail is remarkable."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James Mitchell" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-medium">James Mitchell</p>
+              <p class="text-[var(--fg-muted)] text-sm">New York, NY</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-[var(--card)] border border-[var(--border)] p-8 reveal reveal-delay-2">
+          <div class="flex gap-1 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-[var(--fg-muted)] leading-relaxed mb-6 italic">"Finally, a brand that understands modern elegance. The blazers are perfectly tailored, and the customer service is impeccable."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="David Chen" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-medium">David Chen</p>
+              <p class="text-[var(--fg-muted)] text-sm">San Francisco, CA</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card bg-[var(--card)] border border-[var(--border)] p-8 reveal reveal-delay-3">
+          <div class="flex gap-1 mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="var(--accent)" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="text-[var(--fg-muted)] leading-relaxed mb-6 italic">"I've been a customer for two years now. The consistency in quality and style keeps me coming back. Highly recommended."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Michael Roberts" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="font-medium">Michael Roberts</p>
+              <p class="text-[var(--fg-muted)] text-sm">London, UK</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="py-24 lg:py-32 bg-[var(--bg)] relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-64 h-64 bg-[var(--accent)]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-[var(--accent)]/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+    
+    <div class="relative z-10 max-w-3xl mx-auto px-6 lg:px-12 text-center">
+      <div class="reveal">
+        <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-4">Stay Updated</p>
+        <h2 class="font-display text-4xl lg:text-5xl mb-4">Join the Style Club</h2>
+        <div class="gold-line mx-auto mt-6 mb-8"></div>
+        <p class="text-[var(--fg-muted)] mb-10 max-w-md mx-auto">
+          Be the first to know about new collections, exclusive offers, and styling tips.
+        </p>
+      </div>
+      
+      <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto reveal reveal-delay-1">
+        <input 
+          type="email" 
+          placeholder="Enter your email" 
+          required
+          class="input-field flex-1 px-6 py-4 bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] placeholder:text-[var(--fg-muted)] focus:outline-none"
+        >
+        <button type="submit" class="btn-primary px-8 py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm whitespace-nowrap">
+          Subscribe
+        </button>
+      </form>
+      <p class="text-xs text-[var(--fg-muted)] mt-4 reveal reveal-delay-2">By subscribing, you agree to our Privacy Policy</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-[var(--bg-elevated)] border-t border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <a href="#" class="font-display text-2xl tracking-wider text-[var(--fg)] hover:text-[var(--accent)] transition-colors block mb-6">
+            Vera & Velour
+          </a>
+          <p class="text-[var(--fg-muted)] text-sm leading-relaxed mb-6">
+            Refined style for the modern gentleman. Crafted with precision, designed for elegance.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="w-10 h-10 flex items-center justify-center border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 flex items-center justify-center border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all" aria-label="Twitter">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+              </svg>
+            </a>
+            <a href="#" class="w-10 h-10 flex items-center justify-center border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all" aria-label="LinkedIn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect width="4" height="12" x="2" y="9"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display text-lg mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Home</a></li>
+            <li><a href="#products" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Shop</a></li>
+            <li><a href="#collections" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Collections</a></li>
+            <li><a href="#about" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Care -->
+        <div>
+          <h4 class="font-display text-lg mb-6">Customer Care</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Size Guide</a></li>
+            <li><a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Shipping Info</a></li>
+            <li><a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Returns</a></li>
+            <li><a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-display text-lg mb-6">Contact</h4>
+          <ul class="space-y-3 text-[var(--fg-muted)] text-sm">
+            <li>contact@veraandvelour.com</li>
+            <li>+1 (555) 123-4567</li>
+            <li>123 Madison Avenue<br>New York, NY 10016</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-[var(--fg-muted)] text-sm">2025 Vera & Velour. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Privacy Policy</a>
+          <a href="#" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors text-sm">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+    // ==========================================
+    // 1. MASTER PRODUCT DATABASE
+    // ==========================================
+    const products = [
+      // --- FORMAL WEAR ---
+      { id: 1, name: "Cashmere Overcoat", price: 895, category: "formal", image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80" },
+      { id: 2, name: "Tailored Wool Blazer", price: 545, category: "formal", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" },
+      { id: 3, name: "Silk Tie Collection", price: 125, category: "formal", image: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80" },
+      { id: 4, name: "Oxford Dress Shoes", price: 425, category: "formal", image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80" },
+      
+      // --- CASUAL WEAR ---
+      { id: 5, name: "Premium Cotton Shirt", price: 185, category: "casual", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80" },
+      { id: 6, name: "Slim Fit Chinos", price: 225, category: "casual", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80" },
+      { id: 7, name: "Merino Wool Sweater", price: 295, category: "casual", image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" },
+      { id: 8, name: "Leather Belt", price: 165, category: "casual", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" },
+
+      // --- STREETWEAR ---
+      { id: 9, name: "Urban Tech Hoodie", price: 195, category: "streetwear", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80" },
+      { id: 10, name: "Graphic Oversized Tee", price: 85, category: "streetwear", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" },
+      { id: 11, name: "Cargo Joggers", price: 145, category: "streetwear", image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80" },
+      { id: 12, name: "High-Top Sneakers", price: 275, category: "streetwear", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" },
+
+      // --- ACCESSORIES ---
+      { id: 13, name: "Classic Aviator Sunglasses", price: 245, category: "accessories", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80" },
+      { id: 14, name: "Luxury Chronograph Watch", price: 1295, category: "accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" },
+      { id: 15, name: "Italian Leather Wallet", price: 195, category: "accessories", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80" },
+      { id: 16, name: "Minimalist Bracelet", price: 75, category: "accessories", image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80" }
+    ];
+
+    // ==========================================
+    // 2. CART LOGIC (Shared across all pages)
+    // ==========================================
+    let cart = JSON.parse(localStorage.getItem('veraVelourCart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('veraVelourCart', JSON.stringify(cart));
+      updateCartUI(); // Update the drawer UI
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(item => item.id === id);
+      
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ 
+          id: product.id,
+          name: product.name, 
+          price: product.price, 
+          image: product.image, 
+          quantity: 1 
+        });
+      }
+      
+      saveCart();
+      openCart(); // Open drawer on add
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
+    }
+
+    // ==========================================
+    // 3. UI RENDERING (Specific to Index Page)
+    // ==========================================
+    
+    // DOM Elements
+    const navbar = document.querySelector('.navbar');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const productGrid = document.getElementById('productGrid');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const newsletterForm = document.getElementById('newsletterForm');
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    // Mobile Menu
+    menuBtn.addEventListener('click', () => { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    closeMenuBtn.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+    });
+
+    // Cart Drawer
+    function openCart() { cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    cartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // Update Cart UI
+    function updateCartUI() {
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      
+      if(cartCount) cartCount.textContent = count;
+      if(cartTotal) cartTotal.textContent = `$${total.toFixed(2)}`;
+      
+      if (cart.length === 0 && cartItems) {
+        cartItems.innerHTML = `<div class="text-center py-12"><p class="text-[var(--fg-muted)]">Your bag is empty</p></div>`;
+      } else if (cartItems) {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="flex gap-4 pb-6 border-b border-[var(--border)]">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover">
+            <div class="flex-1">
+              <h4 class="font-display mb-1">${item.name}</h4>
+              <p class="text-[var(--accent)] text-sm mb-2">$${item.price}</p>
+              <p class="text-[var(--fg-muted)] text-sm">Qty: ${item.quantity}</p>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Render Products Grid (Index Page Only)
+    if (productGrid) {
+      function renderProducts(filter = 'all') {
+        const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+        
+        productGrid.innerHTML = filtered.map((product, index) => `
+          <article class="product-card reveal reveal-delay-${(index % 4) + 1}" data-id="${product.id}">
+      <div class="relative overflow-hidden bg-[var(--card)] mb-4">
+        <!-- Image Link -->
+        <a href="productDetail.html?id=${product.id}">
+          <img src="${product.image}" alt="${product.name}" class="product-image primary-image w-full aspect-[3/4] object-cover">
+          <img src="${product.secondaryImage}" alt="${product.name} alternate" class="product-image secondary-image absolute inset-0 w-full aspect-[3/4] object-cover">
+        </a>
+        <!-- Add to Cart Button -->
+        <button 
+          onclick="addToCart(${product.id})" 
+          class="add-to-cart absolute bottom-4 left-4 right-4 py-3 bg-[var(--bg)]/90 backdrop-blur-sm text-[var(--fg)] text-sm tracking-widest uppercase opacity-0 translate-y-4 transition-all hover:bg-[var(--accent)] hover:text-[var(--bg)]">
+          Add to Bag
+        </button>
+      </div>
+      <!-- Info Link -->
+      <a href="productDetail.html?id=${product.id}" class="block hover:text-[var(--accent)] transition-colors">
+        <h3 class="font-display text-lg mb-2">${product.name}</h3>
+        <p class="text-[var(--accent)]">$${product.price}</p>
+      </a>
+    </article>
+        `).join('');
+        
+        observeElements(); // Re-init scroll animations
+      }
+
+      // Filter Logic
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderProducts(btn.dataset.filter);
+        });
+      });
+      
+      // Initial Render
+      renderProducts();
+      
+      // Hover interactions for product cards
+      document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('mouseenter', (e) => {
+          if (e.target.closest('.product-card')) {
+            const card = e.target.closest('.product-card');
+            const btn = card.querySelector('.add-to-cart');
+            if (btn) {
+              btn.style.opacity = '1';
+              btn.style.transform = 'translateY(0)';
+              btn.style.pointerEvents = 'auto';
+            }
+          }
+        }, true);
+        
+        document.addEventListener('mouseleave', (e) => {
+          if (e.target.closest('.product-card')) {
+            const card = e.target.closest('.product-card');
+            const btn = card.querySelector('.add-to-cart');
+            if (btn) {
+              btn.style.opacity = '0';
+              btn.style.transform = 'translateY(1rem)';
+              btn.style.pointerEvents = 'none';
+            }
+          }
+        }, true);
+      });
+    }
+
+    // Filter Button Style
+    const style = document.createElement('style');
+    style.textContent = `.filter-btn.active { border-color: var(--accent); color: var(--accent); }`;
+    document.head.appendChild(style);
+
+    // Newsletter
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for subscribing!');
+      });
+    }
+
+    // Scroll Reveal
+    function observeElements() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+    
+    // Parallax
+    const heroBg = document.querySelector('.hero-bg');
+    if (heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        if (scrolled < window.innerHeight) heroBg.style.transform = `scale(1.1) translateY(${scrolled * 0.3}px)`;
+      });
+    }
+
+    // Initialize
+    updateCartUI();
+    observeElements();
+  </script>
+</body>
+</html>

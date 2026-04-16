@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | Vera & Velour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0B;
+      --bg-elevated: #141414;
+      --fg: #F5F5F5;
+      --fg-muted: #A0A0A0;
+      --accent: #C5A47E;
+      --accent-hover: #D4B68A;
+      --muted: #2B2B2B;
+      --card: #1A1A1A;
+      --border: #333333;
+      --success: #4A9D6E;
+      --error: #C45C5C;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in-up,
+      .animate-fade-in {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+      .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stagger-5 {
+        opacity: 1;
+      }
+    }
+
+    /* Form styles */
+    .input-field {
+      transition: all 0.3s ease;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(197, 164, 126, 0.1);
+      outline: none;
+    }
+
+    .input-field::placeholder {
+      color: var(--fg-muted);
+    }
+
+    .input-field.error {
+      border-color: var(--error);
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    /* Button styles */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(197, 164, 126, 0.25);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-social {
+      transition: all 0.3s ease;
+    }
+
+    .btn-social:hover {
+      border-color: var(--accent);
+      background: var(--muted);
+    }
+
+    /* Gold line accent */
+    .gold-line {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+
+    /* Focus visible */
+    *:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Password toggle */
+    .password-toggle {
+      transition: all 0.2s ease;
+    }
+
+    .password-toggle:hover {
+      color: var(--accent);
+    }
+
+    /* Checkbox custom */
+    .custom-checkbox {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--card);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .custom-checkbox:checked {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .custom-checkbox:checked::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      width: 5px;
+      height: 9px;
+      border: solid var(--bg);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* Background decoration */
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+    }
+
+    .bg-blob-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      top: -100px;
+      right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .bg-blob-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--accent);
+      bottom: -50px;
+      left: -50px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-blob-1, .bg-blob-2 {
+        animation: none;
+      }
+    }
+
+    /* Image panel */
+    .image-panel {
+      position: relative;
+    }
+
+    .image-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 11, 0.8) 0%, transparent 50%, rgba(11, 11, 11, 0.4) 100%);
+    }
+
+    /* Link hover */
+    .link-hover {
+      position: relative;
+    }
+
+    .link-hover::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .link-hover:hover::after {
+      width: 100%;
+    }
+
+    /* Toast notification */
+    .toast {
+      transform: translateY(100%);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12 bg-[var(--bg)]/80 backdrop-blur-xl" role="navigation">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="font-display text-2xl lg:text-3xl tracking-wider text-[var(--fg)] hover:text-[var(--accent)] transition-colors">
+        Vera & Velour
+      </a>
+      
+      <a href="index.html" class="text-sm text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 19-7-7 7-7"/>
+          <path d="M19 12H5"/>
+        </svg>
+        Back to Shop
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex">
+    <!-- Left Panel - Image -->
+    <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+      <div class="bg-blob bg-blob-1"></div>
+      <div class="bg-blob bg-blob-2"></div>
+      
+      <div class="image-panel w-full h-screen">
+        <img 
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=80" 
+          alt="Elegant men's fashion" 
+          class="w-full h-full object-cover"
+        >
+      </div>
+      
+      <div class="absolute inset-0 flex flex-col justify-end p-12 z-10">
+        <div class="max-w-md animate-fade-in-up stagger-1">
+          <div class="gold-line mb-6"></div>
+          <h2 class="font-display text-3xl lg:text-4xl mb-4">Timeless Elegance Awaits</h2>
+          <p class="text-[var(--fg-muted)]">Join our exclusive community and discover curated collections crafted for the modern gentleman.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel - Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center px-6 py-24 lg:py-0 relative overflow-hidden">
+      <div class="bg-blob bg-blob-1 lg:hidden"></div>
+      
+      <div class="w-full max-w-md">
+        <!-- Login Form -->
+        <div id="loginPanel" class="animate-fade-in-up">
+          <div class="mb-10">
+            <div class="gold-line mb-6"></div>
+            <h1 class="font-display text-3xl lg:text-4xl mb-3">Welcome Back</h1>
+            <p class="text-[var(--fg-muted)]">Sign in to access your account and orders</p>
+          </div>
+
+          <form id="loginForm" class="space-y-6">
+            <div>
+              <label for="loginEmail" class="block text-sm text-[var(--fg-muted)] mb-2">Email Address</label>
+              <div class="relative">
+                <input 
+                  type="email" 
+                  id="loginEmail" 
+                  name="email"
+                  required
+                  placeholder="your@email.com"
+                  class="input-field w-full px-4 py-3 pl-12 text-[var(--fg)]"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label for="loginPassword" class="block text-sm text-[var(--fg-muted)] mb-2">Password</label>
+              <div class="relative">
+                <input 
+                  type="password" 
+                  id="loginPassword" 
+                  name="password"
+                  required
+                  placeholder="Enter your password"
+                  class="input-field w-full px-4 py-3 pl-12 pr-12 text-[var(--fg)]"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <button 
+                  type="button"
+                  class="password-toggle absolute right-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]"
+                  onclick="togglePassword('loginPassword')"
+                  aria-label="Toggle password visibility"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="eye-icon">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" class="custom-checkbox">
+                <span class="text-sm text-[var(--fg-muted)]">Remember me</span>
+              </label>
+              <button type="button" onclick="showForgotPassword()" class="text-sm text-[var(--accent)] link-hover">
+                Forgot password?
+              </button>
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn-primary w-full py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm"
+            >
+              Sign In
+            </button>
+          </form>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-4 my-8">
+            <div class="flex-1 h-px bg-[var(--border)]"></div>
+            <span class="text-xs text-[var(--fg-muted)] uppercase tracking-wider">or continue with</span>
+            <div class="flex-1 h-px bg-[var(--border)]"></div>
+          </div>
+
+          <!-- Social Login -->
+          <div class="grid grid-cols-2 gap-4">
+            <button class="btn-social flex items-center justify-center gap-3 py-3 border border-[var(--border)] text-[var(--fg)]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              <span class="text-sm">Google</span>
+            </button>
+            <button class="btn-social flex items-center justify-center gap-3 py-3 border border-[var(--border)] text-[var(--fg)]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.026 2.747-1.026.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+              </svg>
+              <span class="text-sm">GitHub</span>
+            </button>
+          </div>
+
+          <!-- Sign Up Link -->
+          <p class="text-center text-sm text-[var(--fg-muted)] mt-8">
+            Don't have an account? 
+            <button onclick="showRegister()" class="text-[var(--accent)] link-hover font-medium">Create one</button>
+          </p>
+        </div>
+
+        <!-- Register Form -->
+        <div id="registerPanel" class="hidden">
+          <div class="mb-10">
+            <div class="gold-line mb-6"></div>
+            <h1 class="font-display text-3xl lg:text-4xl mb-3">Create Account</h1>
+            <p class="text-[var(--fg-muted)]">Join Vera & Velour for exclusive access</p>
+          </div>
+
+          <form id="registerForm" class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="firstName" class="block text-sm text-[var(--fg-muted)] mb-2">First Name</label>
+                <input 
+                  type="text" 
+                  id="firstName" 
+                  name="firstName"
+                  required
+                  placeholder="John"
+                  class="input-field w-full px-4 py-3 text-[var(--fg)]"
+                >
+              </div>
+              <div>
+                <label for="lastName" class="block text-sm text-[var(--fg-muted)] mb-2">Last Name</label>
+                <input 
+                  type="text" 
+                  id="lastName" 
+                  name="lastName"
+                  required
+                  placeholder="Doe"
+                  class="input-field w-full px-4 py-3 text-[var(--fg)]"
+                >
+              </div>
+            </div>
+
+            <div>
+              <label for="registerEmail" class="block text-sm text-[var(--fg-muted)] mb-2">Email Address</label>
+              <div class="relative">
+                <input 
+                  type="email" 
+                  id="registerEmail" 
+                  name="email"
+                  required
+                  placeholder="your@email.com"
+                  class="input-field w-full px-4 py-3 pl-12 text-[var(--fg)]"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+            </div>
+
+            <div>
+              <label for="registerPassword" class="block text-sm text-[var(--fg-muted)] mb-2">Password</label>
+              <div class="relative">
+                <input 
+                  type="password" 
+                  id="registerPassword" 
+                  name="password"
+                  required
+                  placeholder="Create a password"
+                  minlength="8"
+                  class="input-field w-full px-4 py-3 pl-12 pr-12 text-[var(--fg)]"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <button 
+                  type="button"
+                  class="password-toggle absolute right-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]"
+                  onclick="togglePassword('registerPassword')"
+                  aria-label="Toggle password visibility"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <!-- Password strength -->
+              <div class="mt-2">
+                <div class="flex gap-1 mb-1">
+                  <div id="strength1" class="h-1 flex-1 rounded bg-[var(--border)] transition-colors"></div>
+                  <div id="strength2" class="h-1 flex-1 rounded bg-[var(--border)] transition-colors"></div>
+                  <div id="strength3" class="h-1 flex-1 rounded bg-[var(--border)] transition-colors"></div>
+                  <div id="strength4" class="h-1 flex-1 rounded bg-[var(--border)] transition-colors"></div>
+                </div>
+                <p id="strengthText" class="text-xs text-[var(--fg-muted)]">Use 8+ characters with letters and numbers</p>
+              </div>
+            </div>
+
+            <div>
+              <label for="confirmPassword" class="block text-sm text-[var(--fg-muted)] mb-2">Confirm Password</label>
+              <div class="relative">
+                <input 
+                  type="password" 
+                  id="confirmPassword" 
+                  name="confirmPassword"
+                  required
+                  placeholder="Confirm your password"
+                  class="input-field w-full px-4 py-3 pl-12 text-[var(--fg)]"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" class="custom-checkbox mt-0.5" required>
+                <span class="text-sm text-[var(--fg-muted)]">
+                  I agree to the <a href="#" class="text-[var(--accent)] link-hover">Terms of Service</a> and <a href="#" class="text-[var(--accent)] link-hover">Privacy Policy</a>
+                </span>
+              </label>
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn-primary w-full py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm"
+            >
+              Create Account
+            </button>
+          </form>
+
+          <!-- Sign In Link -->
+          <p class="text-center text-sm text-[var(--fg-muted)] mt-8">
+            Already have an account? 
+            <button onclick="showLogin()" class="text-[var(--accent)] link-hover font-medium">Sign in</button>
+          </p>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div id="forgotPanel" class="hidden">
+          <div class="mb-10">
+            <div class="gold-line mb-6"></div>
+            <h1 class="font-display text-3xl lg:text-4xl mb-3">Reset Password</h1>
+            <p class="text-[var(--fg-muted)]">Enter your email to receive a reset link</p>
+          </div>
+
+          <form id="forgotForm" class="space-y-6">
+            <div>
+              <label for="forgotEmail" class="block text-sm text-[var(--fg-muted)] mb-2">Email Address</label>
+              <div class="relative">
+                <input 
+                  type="email" 
+                  id="forgotEmail" 
+                  name="email"
+                  required
+                  placeholder="your@email.com"
+                  class="input-field w-full px-4 py-3 pl-12 text-[var(--fg)]"
+                >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--fg-muted)]">
+                  <rect width="20" height="16" x="2" y="4" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn-primary w-full py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm"
+            >
+              Send Reset Link
+            </button>
+          </form>
+
+          <!-- Back to Sign In -->
+          <p class="text-center text-sm text-[var(--fg-muted)] mt-8">
+            Remember your password? 
+            <button onclick="showLogin()" class="text-[var(--accent)] link-hover font-medium">Sign in</button>
+          </p>
+        </div>
+
+        <!-- Success Message -->
+        <div id="successPanel" class="hidden text-center">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-[var(--success)]/20 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--success)]">
+              <rect width="20" height="16" x="2" y="4" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-2xl mb-4">Check Your Email</h2>
+          <p class="text-[var(--fg-muted)] mb-8">We've sent a password reset link to your email address.</p>
+          <button onclick="showLogin()" class="text-[var(--accent)] link-hover font-medium">
+            Back to Sign In
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 px-6 py-4 bg-[var(--card)] border border-[var(--border)] rounded shadow-xl z-50 flex items-center gap-3">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--success)]">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
+    <span id="toastMessage">Success!</span>
+  </div>
+
+  <script>
+    // DOM Elements
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+    const forgotPanel = document.getElementById('forgotPanel');
+    const successPanel = document.getElementById('successPanel');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const forgotForm = document.getElementById('forgotForm');
+    const registerPassword = document.getElementById('registerPassword');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Show panels
+    function showLogin() {
+      hideAllPanels();
+      loginPanel.classList.remove('hidden');
+      loginPanel.classList.add('animate-fade-in-up');
+    }
+
+    function showRegister() {
+      hideAllPanels();
+      registerPanel.classList.remove('hidden');
+      registerPanel.classList.add('animate-fade-in-up');
+    }
+
+    function showForgotPassword() {
+      hideAllPanels();
+      forgotPanel.classList.remove('hidden');
+      forgotPanel.classList.add('animate-fade-in-up');
+    }
+
+    function showSuccess() {
+      hideAllPanels();
+      successPanel.classList.remove('hidden');
+      successPanel.classList.add('animate-fade-in-up');
+    }
+
+    function hideAllPanels() {
+      loginPanel.classList.add('hidden');
+      registerPanel.classList.add('hidden');
+      forgotPanel.classList.add('hidden');
+      successPanel.classList.add('hidden');
+    }
+
+    // Toggle password visibility
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    // Password strength checker
+    if (registerPassword) {
+      registerPassword.addEventListener('input', (e) => {
+        const password = e.target.value;
+        let strength = 0;
+        
+        if (password.length >= 8) strength++;
+        if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+        if (/\d/.test(password)) strength++;
+        if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+        const bars = [
+          document.getElementById('strength1'),
+          document.getElementById('strength2'),
+          document.getElementById('strength3'),
+          document.getElementById('strength4')
+        ];
+        const strengthText = document.getElementById('strengthText');
+
+        bars.forEach((bar, i) => {
+          bar.style.backgroundColor = i < strength 
+            ? strength <= 1 ? 'var(--error)' 
+              : strength <= 2 ? 'var(--accent)' 
+              : 'var(--success)' 
+            : 'var(--border)';
+        });
+
+        const messages = [
+          'Use 8+ characters with letters and numbers',
+          'Weak - add uppercase and numbers',
+          'Fair - add special characters',
+          'Good password',
+          'Strong password'
+        ];
+        strengthText.textContent = messages[strength];
+      });
+    }
+
+    // Show toast
+    function showToast(message) {
+      toastMessage.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Form submissions
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showToast('Successfully signed in!');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const password = document.getElementById('registerPassword').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      
+      if (password !== confirm) {
+        document.getElementById('confirmPassword').classList.add('error');
+        setTimeout(() => {
+          document.getElementById('confirmPassword').classList.remove('error');
+        }, 400);
+        return;
+      }
+      
+      showToast('Account created successfully!');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    });
+
+    forgotForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showSuccess();
+    });
+
+    // Input validation visual feedback
+    document.querySelectorAll('.input-field').forEach(input => {
+      input.addEventListener('blur', function() {
+        if (this.value && this.checkValidity()) {
+          this.classList.add('success');
+        } else if (this.value && !this.checkValidity()) {
+          this.classList.add('error');
+        }
+      });
+
+      input.addEventListener('focus', function() {
+        this.classList.remove('success', 'error');
+      });
+    });
+  </script>
+</body>
+</html>

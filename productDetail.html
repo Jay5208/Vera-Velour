@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Vera & Velour</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0B0B; --bg-elevated: #141414; --fg: #F5F5F5; --fg-muted: #A0A0A0;
+      --accent: #C5A47E; --accent-hover: #D4B68A; --muted: #2B2B2B; --card: #1A1A1A; --border: #333333;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--fg); }
+    .font-display { font-family: 'Playfair Display', serif; }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+    .animate-slide-up { animation: slideUp 0.6s ease-out forwards; }
+
+    /* Components */
+    .product-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .product-card:hover { transform: translateY(-8px); }
+    .product-card .product-image { transition: all 0.5s ease; }
+    .product-card:hover .product-image { transform: scale(1.05); }
+    .product-card .secondary-image { opacity: 0; transition: opacity 0.4s ease; }
+    .product-card:hover .secondary-image { opacity: 1; }
+    .product-card:hover .primary-image { opacity: 0; }
+
+    .navbar { transition: all 0.4s ease; }
+    .navbar.scrolled { background-color: rgba(11, 11, 11, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+    
+    .cart-drawer { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-overlay { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+
+    .size-btn { transition: all 0.2s ease; }
+    .size-btn.selected { border-color: var(--accent); color: var(--accent); background: rgba(197, 164, 126, 0.1); }
+    .size-btn:hover { border-color: var(--accent); }
+
+    .qty-btn { transition: all 0.2s ease; }
+    .qty-btn:hover { color: var(--accent); }
+
+    .gold-line { width: 60px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
+    .btn-primary { position: relative; overflow: hidden; transition: all 0.3s ease; }
+    .btn-primary:hover { background-color: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(197, 164, 126, 0.25); }
+
+    .thumbnail { border: 2px solid transparent; transition: all 0.3s ease; cursor: pointer; opacity: 0.6; }
+    .thumbnail.active, .thumbnail:hover { border-color: var(--accent); opacity: 1; }
+
+    /* Accordion */
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .accordion-content.open { max-height: 200px; }
+    .accordion-icon { transition: transform 0.3s ease; }
+    .accordion-btn.open .accordion-icon { transform: rotate(180deg); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar fixed top-0 left-0 right-0 z-50 py-4 px-6 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="font-display text-2xl lg:text-3xl tracking-wider text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Vera & Velour</a>
+      <div class="hidden lg:flex items-center gap-10">
+        <a href="index.html" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Home</a>
+        <a href="category.html?cat=formal" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Formal</a>
+        <a href="category.html?cat=casual" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Casual</a>
+        <a href="category.html?cat=streetwear" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Streetwear</a>
+        <a href="category.html?cat=accessories" class="text-sm tracking-widest uppercase text-[var(--fg)] hover:text-[var(--accent)] transition-colors">Accessories</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button id="cartBtn" class="p-2 hover:text-[var(--accent)] transition-colors relative" aria-label="Shopping cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 bg-[var(--accent)] text-[var(--bg)] text-xs rounded-full flex items-center justify-center font-medium">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Overlay & Drawer -->
+  <div id="cartOverlay" class="cart-overlay fixed inset-0 bg-black/60 z-[70] backdrop-blur-sm"></div>
+  <div id="cartDrawer" class="cart-drawer fixed inset-y-0 right-0 w-full max-w-md bg-[var(--bg)] z-[80] border-l border-[var(--border)]">
+    <div class="h-full flex flex-col">
+      <div class="p-6 border-b border-[var(--border)] flex justify-between items-center">
+        <h2 class="font-display text-xl tracking-wider">Your Bag</h2>
+        <button id="closeCartBtn" class="p-2 hover:text-[var(--accent)] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+      <div class="p-6 border-t border-[var(--border)]">
+        <div class="flex justify-between items-center mb-4"><span class="text-[var(--fg-muted)]">Subtotal</span><span id="cartTotal" class="font-display text-xl">$0.00</span></div>
+        <a href="checkout.html" class="btn-primary block text-center w-full py-4 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm">Checkout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="pt-28 pb-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      
+      <!-- Breadcrumb -->
+      <div class="mb-8 text-sm text-[var(--fg-muted)] animate-fade-in">
+        <a href="index.html" class="hover:text-[var(--accent)]">Home</a>
+        <span class="mx-2">/</span>
+        <a id="breadcrumbCat" class="capitalize hover:text-[var(--accent)]">Category</a>
+        <span class="mx-2">/</span>
+        <span id="breadcrumbName" class="text-[var(--fg)]">Product</span>
+      </div>
+
+      <!-- Product Detail Section -->
+      <section class="grid lg:grid-cols-2 gap-12 lg:gap-16 mb-24">
+        
+        <!-- Left: Gallery -->
+        <div class="flex flex-col-reverse sm:flex-row gap-4 animate-fade-in">
+          <!-- Thumbnails -->
+          <div class="flex sm:flex-col gap-4 justify-center">
+            <div class="thumbnail active w-20 h-24 rounded overflow-hidden" onclick="changeImage(0)">
+              <img id="thumb1" src="" alt="Thumbnail 1" class="w-full h-full object-cover">
+            </div>
+            <div class="thumbnail w-20 h-24 rounded overflow-hidden" onclick="changeImage(1)">
+              <img id="thumb2" src="" alt="Thumbnail 2" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <!-- Main Image -->
+          <div class="flex-1 relative overflow-hidden rounded-sm bg-[var(--card)] aspect-[3/4]">
+            <img id="mainImage" src="" alt="Product Image" class="w-full h-full object-cover transition-all duration-500">
+          </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="flex flex-col animate-slide-up">
+          <p class="text-[var(--accent)] tracking-[0.3em] uppercase text-sm mb-2" id="productCategory">Category</p>
+          <h1 id="productName" class="font-display text-4xl lg:text-5xl mb-4">Product Name</h1>
+          <p id="productPrice" class="text-2xl text-[var(--accent)] mb-6">$0.00</p>
+          
+          <p id="productDesc" class="text-[var(--fg-muted)] leading-relaxed mb-8 border-b border-[var(--border)] pb-8">
+            Description loading...
+          </p>
+
+          <!-- Size Selection -->
+          <div class="mb-8">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-sm font-medium">Select Size</span>
+              <button class="text-sm text-[var(--accent)] hover:underline">Size Guide</button>
+            </div>
+            <div id="sizeContainer" class="flex gap-3">
+              <button class="size-btn w-16 h-12 border border-[var(--border)] hover:border-[var(--accent)] text-sm" data-size="S">S</button>
+              <button class="size-btn w-16 h-12 border border-[var(--border)] hover:border-[var(--accent)] text-sm" data-size="M">M</button>
+              <button class="size-btn w-16 h-12 border border-[var(--border)] hover:border-[var(--accent)] text-sm" data-size="L">L</button>
+              <button class="size-btn w-16 h-12 border border-[var(--border)] hover:border-[var(--accent)] text-sm" data-size="XL">XL</button>
+            </div>
+          </div>
+
+          <!-- Quantity & Add to Cart -->
+          <div class="flex gap-4 mb-8">
+            <!-- Quantity -->
+            <div class="flex border border-[var(--border)]">
+              <button onclick="updateQuantity(-1)" class="qty-btn px-4 py-3 text-[var(--fg-muted)]">−</button>
+              <span id="quantity" class="px-4 py-3 text-center w-12">1</span>
+              <button onclick="updateQuantity(1)" class="qty-btn px-4 py-3 text-[var(--fg-muted)]">+</button>
+            </div>
+            <!-- Button -->
+            <button onclick="addProductToCart()" class="btn-primary flex-1 py-3 bg-[var(--accent)] text-[var(--bg)] font-medium tracking-widest uppercase text-sm">
+              Add to Bag
+            </button>
+          </div>
+
+          <!-- Accordions -->
+          <div class="border-t border-[var(--border)] space-y-0">
+            <div class="border-b border-[var(--border)]">
+              <button onclick="toggleAccordion(0)" class="accordion-btn w-full flex justify-between items-center py-4 text-left">
+                <span class="font-medium">Free Shipping & Returns</span>
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-content text-sm text-[var(--fg-muted)] pr-8">
+                <p class="pb-4">We offer free standard shipping on all orders over $200. Easy returns within 30 days of purchase.</p>
+              </div>
+            </div>
+            <div class="border-b border-[var(--border)]">
+              <button onclick="toggleAccordion(1)" class="accordion-btn w-full flex justify-between items-center py-4 text-left">
+                <span class="font-medium">Product Care</span>
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-content text-sm text-[var(--fg-muted)] pr-8">
+                <p class="pb-4">Dry clean only. Store in a cool, dry place. Use padded hangers to maintain shape.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section>
+        <div class="text-center mb-12">
+          <div class="gold-line mx-auto mb-6"></div>
+          <h2 class="font-display text-3xl lg:text-4xl">You May Also Like</h2>
+        </div>
+        
+        <div id="relatedGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <!-- Related products inserted via JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[var(--bg-elevated)] border-t border-[var(--border)] py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center text-[var(--fg-muted)] text-sm">
+      <p>&copy; 2025 Vera & Velour. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. MASTER PRODUCT DATABASE
+    // ==========================================
+    const products = [
+      // --- FORMAL WEAR ---
+      { id: 1, name: "Cashmere Overcoat", price: 895, category: "formal", image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&q=80", description: "Luxuriously soft cashmere overcoat designed for the modern gentleman. Features a relaxed silhouette, notched lapels, and a single-button closure. Perfect for layering during transitional seasons." },
+      { id: 2, name: "Tailored Wool Blazer", price: 545, category: "formal", image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=600&q=80", description: "Impeccably tailored wool blazer with a contemporary fit. Constructed with half-canvas lining for superior drape and structure. A timeless essential for any formal wardrobe." },
+      { id: 3, name: "Silk Tie Collection", price: 125, category: "formal", image: "https://images.unsplash.com/photo-1589756823695-278bc923f962?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1598522325074-042db73aa4e6?w=600&q=80", description: "Hand-crafted silk tie featuring a subtle geometric pattern. Rich texture and deep luster make it the perfect accessory for power meetings or elegant evenings." },
+      { id: 4, name: "Oxford Dress Shoes", price: 425, category: "formal", image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80", description: "Classic Oxford shoes crafted from premium Italian leather. Goodyear welted construction ensures durability and allows for resoling, making these a lifelong investment." },
+      
+      // --- CASUAL WEAR ---
+      { id: 5, name: "Premium Cotton Shirt", price: 185, category: "casual", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&q=80", description: "Relaxed-fit shirt made from 100% Egyptian cotton. Breathable and soft against the skin, ideal for smart-casual settings or weekend outings." },
+      { id: 6, name: "Slim Fit Chinos", price: 225, category: "casual", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80", description: "Versatile slim-fit chinos with a touch of stretch for comfort. Features a mid-rise waist and tapered leg for a modern silhouette." },
+      { id: 7, name: "Merino Wool Sweater", price: 295, category: "casual", image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80", description: "Finely knit merino wool sweater offering lightweight warmth. The classic crewneck design makes it a layering staple for cooler days." },
+      { id: 8, name: "Leather Belt", price: 165, category: "casual", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=600&q=80", description: "Full-grain leather belt with a brushed matte buckle. Develops a rich patina over time, adding character to your everyday essentials." },
+
+      // --- STREETWEAR ---
+      { id: 9, name: "Urban Tech Hoodie", price: 195, category: "streetwear", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=600&q=80", description: "Technical fabric hoodie with water-resistant properties. Features hidden zip pockets and an ergonomic fit for urban mobility." },
+      { id: 10, name: "Graphic Oversized Tee", price: 85, category: "streetwear", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80", description: "Oversized heavyweight cotton tee featuring exclusive artwork. Dropped shoulders and a boxy fit for a contemporary street look." },
+      { id: 11, name: "Cargo Joggers", price: 145, category: "streetwear", image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80", description: "Relaxed-fit cargo joggers with utility pockets. Made from soft cotton-fleece blend for maximum comfort and style." },
+      { id: 12, name: "High-Top Sneakers", price: 275, category: "streetwear", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=600&q=80", description: "Premium leather high-tops with chunky rubber soles. Combines athletic heritage with luxury craftsmanship for the ultimate street statement." },
+
+      // --- ACCESSORIES ---
+      { id: 13, name: "Classic Aviator Sunglasses", price: 245, category: "accessories", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80", description: "Timeless aviator frame with polarized lenses. Gold-tone metal frame ensures durability while maintaining a lightweight feel." },
+      { id: 14, name: "Luxury Chronograph Watch", price: 1295, category: "accessories", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80", description: "Swiss-made chronograph with sapphire crystal glass. Stainless steel case with genuine leather strap. Water resistant to 100m." },
+      { id: 15, name: "Italian Leather Wallet", price: 195, category: "accessories", image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1606503825008-909a67e63c3d?w=600&q=80", description: "Slim bifold wallet crafted from Tuscan leather. Features RFID-blocking technology and minimalist card slots for everyday efficiency." },
+      { id: 16, name: "Minimalist Bracelet", price: 75, category: "accessories", image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600&q=80", secondaryImage: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=600&q=80", description: "Sterling silver bracelet with a matte finish. Simple and elegant design that can be worn alone or stacked with other pieces." }
+    ];
+
+    // ==========================================
+    // 2. PAGE INITIALIZATION
+    // ==========================================
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get('id'));
+    let currentProduct = products.find(p => p.id === productId);
+    
+    let selectedSize = 'M'; // Default size
+    let quantity = 1;
+
+    // DOM Elements
+    const mainImage = document.getElementById('mainImage');
+    const thumb1 = document.getElementById('thumb1');
+    const thumb2 = document.getElementById('thumb2');
+    const productName = document.getElementById('productName');
+    const productPrice = document.getElementById('productPrice');
+    const productCategory = document.getElementById('productCategory');
+    const productDesc = document.getElementById('productDesc');
+    const breadcrumbName = document.getElementById('breadcrumbName');
+    const breadcrumbCat = document.getElementById('breadcrumbCat');
+    const quantityEl = document.getElementById('quantity');
+    const relatedGrid = document.getElementById('relatedGrid');
+
+    // Load Product Data
+    if (currentProduct) {
+      document.title = `${currentProduct.name} | Vera & Velour`;
+      
+      // Images
+      mainImage.src = currentProduct.image;
+      thumb1.src = currentProduct.image;
+      thumb2.src = currentProduct.secondaryImage;
+      
+      // Text
+      productName.textContent = currentProduct.name;
+      productPrice.textContent = `$${currentProduct.price}`;
+      productCategory.textContent = currentProduct.category;
+      productDesc.textContent = currentProduct.description;
+      breadcrumbName.textContent = currentProduct.name;
+      breadcrumbCat.textContent = currentProduct.category;
+      breadcrumbCat.href = `${currentProduct.category}.html`;
+      
+      // Load Related Products
+      loadRelatedProducts();
+    } else {
+      // Fallback if ID is missing
+      window.location.href = 'index.html';
+    }
+
+    // ==========================================
+    // 3. INTERACTIONS
+    // ==========================================
+    
+    // Image Gallery
+    function changeImage(index) {
+      const thumbnails = document.querySelectorAll('.thumbnail');
+      thumbnails.forEach(t => t.classList.remove('active'));
+      thumbnails[index].classList.add('active');
+      
+      // Swap images
+      const temp = mainImage.src;
+      if (index === 0) mainImage.src = currentProduct.image;
+      else mainImage.src = currentProduct.secondaryImage;
+    }
+
+    // Quantity
+    function updateQuantity(change) {
+      quantity += change;
+      if (quantity < 1) quantity = 1;
+      if (quantity > 10) quantity = 10;
+      quantityEl.textContent = quantity;
+    }
+
+    // Size Selection
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedSize = this.dataset.size;
+      });
+    });
+    // Set default size visual
+    document.querySelector('.size-btn[data-size="M"]').classList.add('selected');
+
+    // Accordion
+    function toggleAccordion(index) {
+      const contents = document.querySelectorAll('.accordion-content');
+      const buttons = document.querySelectorAll('.accordion-btn');
+      
+      contents.forEach((c, i) => {
+        if (i === index) {
+          c.classList.toggle('open');
+          buttons[i].classList.toggle('open');
+        } else {
+          c.classList.remove('open');
+          buttons[i].classList.remove('open');
+        }
+      });
+    }
+
+    // ==========================================
+    // 4. CART LOGIC
+    // ==========================================
+    let cart = JSON.parse(localStorage.getItem('veraVelourCart')) || [];
+
+    function saveCart() {
+      localStorage.setItem('veraVelourCart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function addProductToCart() {
+      // Check if same product + same size exists
+      const existing = cart.find(item => item.id === currentProduct.id && item.size === selectedSize);
+      
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        cart.push({ 
+          id: currentProduct.id,
+          name: currentProduct.name, 
+          price: currentProduct.price, 
+          image: currentProduct.image, 
+          quantity: quantity,
+          size: selectedSize
+        });
+      }
+      
+      saveCart();
+      openCart();
+      
+      // Reset quantity after add
+      quantity = 1;
+      quantityEl.textContent = 1;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+    }
+
+    // Cart UI
+    const navbar = document.querySelector('.navbar');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    window.addEventListener('scroll', () => { if (window.scrollY > 50) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled'); });
+    
+    function openCart() { cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeCart() { cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+    
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    function updateCartUI() {
+      const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = `$${total.toFixed(2)}`;
+      
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<div class="text-center py-12"><p class="text-[var(--fg-muted)]">Your bag is empty</p></div>`;
+      } else {
+        cartItemsEl.innerHTML = cart.map((item, index) => `
+          <div class="flex gap-4 pb-6 border-b border-[var(--border)]">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover">
+            <div class="flex-1">
+              <h4 class="font-display mb-1">${item.name}</h4>
+              <p class="text-[var(--accent)] text-sm mb-1">$${item.price}</p>
+              <p class="text-[var(--fg-muted)] text-xs mb-1">Size: ${item.size || 'N/A'}</p>
+              <p class="text-[var(--fg-muted)] text-xs">Qty: ${item.quantity}</p>
+            </div>
+            <button onclick="removeFromCart(${index})" class="text-[var(--fg-muted)] hover:text-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    // ==========================================
+    // 5. RELATED PRODUCTS
+    // ==========================================
+    function loadRelatedProducts() {
+      // Get 4 random products from same category, excluding current
+      const related = products
+        .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+        .slice(0, 4);
+
+      relatedGrid.innerHTML = related.map((product, index) => `
+        <article class="product-card reveal animate-slide-up" style="animation-delay: ${index * 0.1}s">
+          <a href="productDetail.html?id=${product.id}" class="block relative overflow-hidden bg-[var(--card)] mb-4">
+            <img src="${product.image}" alt="${product.name}" class="product-image primary-image w-full aspect-[3/4] object-cover">
+            <img src="${product.secondaryImage}" alt="${product.name} alternate" class="product-image secondary-image absolute inset-0 w-full aspect-[3/4] object-cover">
+          </a>
+          <h3 class="font-display text-lg mb-2">${product.name}</h3>
+          <p class="text-[var(--accent)]">$${product.price}</p>
+        </article>
+      `).join('');
+    }
+
+    // Initialize
+    updateCartUI();
+  </script>
+</body>
+</html>
